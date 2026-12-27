@@ -135,6 +135,7 @@ section{padding:92px 0;position:relative}
 .jan-box tbody th{font-weight:700;color:var(--apoio)}
 .jan-box tbody th small{display:block;font-weight:500;color:var(--texto-suave)}
 .jan-box td{font-family:"Fraunces",serif;font-weight:600;font-size:1.2rem;color:var(--mel-escuro);white-space:nowrap}
+.jan-box .datas{margin-top:12px;background:rgba(46,140,147,.1);border-radius:12px;padding:11px 14px;color:var(--apoio)}
 .jan-box .obs{margin-top:14px;font-size:.92rem;color:var(--texto-suave)}
 @media (max-width:560px){.jan-box{padding:24px 18px}.jan-box td{font-size:1.05rem}}
 .exp{background:var(--apoio);color:#fff;position:relative;overflow:hidden}
@@ -337,7 +338,8 @@ body.co-open .wpp-float{display:none}
     <div class="cards" id="cards"></div>
     <div class="jan-box" id="janeiro">
       <span class="eyebrow">Alta temporada</span>
-      <h3>Valores de janeiro</h3>
+      <h3>Valores de janeiro de 2027</h3>
+      <p class="datas"><b>Vagas a partir de 10 de janeiro.</b> De 22 a 24, a pousada está reservada para um evento.</p>
       <table>
         <thead><tr><th scope="col">Acomodação</th><th scope="col">Sem café<br>da manhã</th><th scope="col">Com café<br>da manhã</th></tr></thead>
         <tbody id="janLinhas"></tbody>
@@ -456,6 +458,7 @@ body.co-open .wpp-float{display:none}
           <div class="co-total"><span class="lbl">Estimativa</span><span class="v" id="coTotal">R$ —</span></div>
           <p class="co-est-note" id="coEstNote">Estimativa para baixa estação (diária × noites). O valor final é confirmado no WhatsApp.</p>
           <div class="co-oferta-note" id="coOfertaNote"></div>
+          <div class="co-alta" id="coBloq" role="alert"></div>
           <div class="co-alta" id="coAlta">⚠️ O período escolhido inclui <b>alta temporada (nov/dez/jan)</b>. Os valores serão informados pelo WhatsApp.</div>
           <button class="btn btn-wpp co-confirm" id="coConfirm"><svg class="wpp-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5H7.5a1 1 0 0 0-.8.4A3.2 3.2 0 0 0 5.6 10c0 1.9 1.4 3.7 1.6 4s2.7 4.1 6.5 5.6c3.2 1.2 3.8 1 4.5.9s2.2-.9 2.5-1.7.3-1.6.2-1.7z"/></svg>Confirmar reserva pelo WhatsApp</button>
         </div>
@@ -507,6 +510,12 @@ const JANEIRO = { ano:2027, linhas:[
   {id:"6",    nome:"Sêxtuplo",  sub:"6 pessoas", sem:1200, com:1500},
   {id:"loft", nome:"Loft",      sub:"Casal, com hidromassagem", sem:800, com:900}
 ]};
+/* noites sem vaga, incluindo a primeira e a última data de cada linha */
+const BLOQUEIOS = [
+  {de:"2027-01-01", ate:"2027-01-09", msg:"Em janeiro, temos vagas a partir do dia 10."},
+  {de:"2027-01-22", ate:"2027-01-24", msg:"De 22 a 24 de janeiro, a pousada está reservada para um evento."}
+];
+function bloqueio(ci,co){ ci=d10(ci);co=d10(co); if(!ci||!co||noites(ci,co)<1) return null; return BLOQUEIOS.find(b=>ci<=b.ate && co>b.de)||null; }
 /* verdadeiro quando todas as noites caem em janeiro do ano da tabela */
 function soJaneiro(ci,co){ ci=d10(ci);co=d10(co); if(!ci||!co||noites(ci,co)<1) return false;
   return ci>=JANEIRO.ano+"-01-01" && co<=JANEIRO.ano+"-02-01"; }
@@ -636,10 +645,13 @@ function recalc(){
   $("coCafeBox").style.display=jan?"":"none";
   if(jan){ diaria=jan[$("coCafe").value]; total=diaria*n; }
   $("coEstNote").textContent=jan?"Estimativa com os valores de janeiro (diária × noites). O valor final é confirmado no WhatsApp.":"Estimativa para baixa estação (diária × noites). O valor final é confirmado no WhatsApp.";
+  const bl=bloqueio(ci,co);
+  $("coBloq").textContent=bl?bl.msg+" Escolha outras datas.":""; $("coBloq").classList.toggle("show",!!bl);
+  $("coConfirm").disabled=!!bl; $("coConfirm").style.opacity=bl?".5":"";
   const pendente=!precoOferta && !jan && temAlta(ci,co);
-  $("coLdiaria").textContent=pendente?"A confirmar":brl(diaria);
-  $("coTotal").textContent = (n&&!pendente)?brl(total):"R$ —";
-  $("coAlta").classList.toggle("show", pendente);
+  $("coLdiaria").textContent=bl?"Sem vaga":pendente?"A confirmar":brl(diaria);
+  $("coTotal").textContent = (n&&!pendente&&!bl)?brl(total):"R$ —";
+  $("coAlta").classList.toggle("show", pendente && !bl);
   $("coCo").min = d10(ci) || hoje;
 }
 ["coAcom","coCi","coCo","coAd","coCr","coCafe"].forEach(id=>$(id).addEventListener("change",recalc));
@@ -676,6 +688,7 @@ $("coConfirm").addEventListener("click", ()=>{
   const n=noites(ci,co);
   if(!nome){ alert("Por favor, informe seu nome para concluir a reserva."); $("coNome").focus(); return; }
   if(!ci||!co||n<1){ alert("Selecione as datas de check-in e check-out."); $("coCi").focus(); return; }
+  const bl=bloqueio(ci,co); if(bl){ alert(bl.msg+" Escolha outras datas."); $("coCi").focus(); return; }
   const of=ofertaPara(a.id,ci,co);
   const precoOferta = of && (of.tipo==="percentual"||of.tipo==="preco_especial");
   let diaria=a.preco; if(precoOferta){ diaria = of.tipo==="percentual"?Math.round(a.preco*(1-of.valor/100)):of.valor; }
