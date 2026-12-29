@@ -332,7 +332,7 @@ body.co-open .wpp-float{display:none}
       <div class="field"><label for="adultos">Adultos</label><select id="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
       <div class="field"><label for="criancas">Crianças</label><select id="criancas"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
       <div class="field wpp-field"><label>&nbsp;</label><button class="btn btn-mel" id="btnBusca">Reservar</button></div>
-      <p class="booking-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mel-escuro)" stroke-width="2" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Para <b>janeiro</b>, <a href="#janeiro" style="text-decoration:underline;font-weight:700">veja a tabela de valores</a>. Para o <b>Carnaval e as demais datas</b>, os valores são informados pelo WhatsApp.</span></p>
+      <p class="booking-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mel-escuro)" stroke-width="2" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Para <b>janeiro</b>, <a href="#janeiro" style="text-decoration:underline;font-weight:700">veja a tabela de valores</a>. Para o <b>Carnaval</b>, <a href="#carnaval" style="text-decoration:underline;font-weight:700">veja os pacotes</a>. Para as demais datas, os valores são informados pelo WhatsApp.</span></p>
     </div>
   </div>
 </section>
@@ -382,6 +382,16 @@ body.co-open .wpp-float{display:none}
         <tbody id="janLinhas"></tbody>
       </table>
       <p class="obs">Valores por diária, sujeitos à disponibilidade.</p>
+    </div>
+    <div class="jan-box" id="carnaval">
+      <span class="eyebrow">Carnaval</span>
+      <h3>Pacote de Carnaval 2027</h3>
+      <p class="datas"><b>De 6 a 10 de fevereiro</b>, com café da manhã.</p>
+      <table>
+        <thead><tr><th scope="col">Acomodação</th><th scope="col">Pacote com<br>café da manhã</th></tr></thead>
+        <tbody id="carLinhas"></tbody>
+      </table>
+      <p class="obs">Valores pelo pacote completo, de 6 a 10 de fevereiro, sujeitos à disponibilidade.</p>
     </div>
   </div>
 </section>
@@ -444,7 +454,7 @@ body.co-open .wpp-float{display:none}
       <div class="foot-col"><h4>Navegação</h4><a href="#sobre">Sobre nós</a><a href="#acomodacoes">Acomodações</a><a href="#experiencias">Experiências</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a></div>
       <div class="foot-col"><h4>Contato</h4><a href="mailto:rose@colmeiachales.com.br">rose@colmeiachales.com.br</a><a href="https://instagram.com/colmeiachales" target="_blank" rel="noopener">@colmeiachales</a><p>Praia de Camurupim, 1680 — Orla<br>Nísia Floresta — RN, 59164-000</p><a href="#" data-checkout style="color:#25D366;font-weight:700">Reservar pelo WhatsApp →</a></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="ano"></span> Colmeia Chalés. Todos os direitos reservados.</span><span>Janeiro conforme tabela · Carnaval e demais datas sob consulta</span></div>
+    <div class="foot-bottom"><span>© <span id="ano"></span> Colmeia Chalés. Todos os direitos reservados.</span><span>Janeiro e Carnaval conforme tabela · Demais datas sob consulta</span></div>
   </div>
 </footer>
 </div><!-- /.site -->
@@ -529,11 +539,11 @@ const AMEN = {
 const IMG_BY_ID = {c2:"p109",c3:"p89",loft:"loft",c4:"p51",c6:"p97"};
 
 let ACOM = [
-  {id:"c2",  nome:"Chalé para 2 pessoas",   preco:600,  cap:2, desc:"Suíte na parte de cima com varanda. Embaixo, cozinha americana, sala com sofá que vira bicama à noite e lavabo.", amen:["ar","cozinha","varanda","wifi","tv"], badge:"", foto:"", ativo:true, ordem:1},
-  {id:"c3",  nome:"Chalé para 3 pessoas",   preco:700,  cap:3, desc:"Suíte na parte de cima com varanda. Embaixo, cozinha americana, sala com sofá que vira bicama à noite e lavabo. Acomoda 3 pessoas.", amen:["ar","cozinha","varanda","wifi","tv"], badge:"", foto:"", ativo:true, ordem:2},
-  {id:"loft",nome:"Loft com hidromassagem", preco:700,  cap:2, desc:"1 quarto e 1 banheiro com banheira de hidromassagem, cozinha e varanda com vista para o mar. Perfeito para casais em busca de descanso e romance.", amen:["banheira","mar","cozinha","varanda","wifi"], badge:"Mais desejado", foto:"", ativo:true, ordem:3},
-  {id:"c4",  nome:"Chalé para 4 pessoas",   preco:800,  cap:4, desc:"2 quartos com cama de casal e 2 varandas, banheiro reversível entre os quartos. Embaixo, cozinha americana, banheiro e sala com sofá-cama.", amen:["cama","ar","cozinha","varanda","wifi"], badge:"", foto:"", ativo:true, ordem:4},
-  {id:"c6",  nome:"Chalé para 6 pessoas",   preco:1000, cap:6, desc:"2 quartos com cama de casal e 2 varandas, banheiro reversível entre os quartos. Embaixo, cozinha americana, banheiro e sala com sofá-cama. Ideal para famílias e grupos.", amen:["cama","sofa","cozinha","varanda","wifi"], badge:"", foto:"", ativo:true, ordem:5}
+  {id:"c2",  nome:"Chalé para 2 pessoas",   preco:0,  cap:2, desc:"Suíte na parte de cima com varanda. Embaixo, cozinha americana, sala com sofá que vira bicama à noite e lavabo.", amen:["ar","cozinha","varanda","wifi","tv"], badge:"", foto:"", ativo:true, ordem:1},
+  {id:"c3",  nome:"Chalé para 3 pessoas",   preco:0,  cap:3, desc:"Suíte na parte de cima com varanda. Embaixo, cozinha americana, sala com sofá que vira bicama à noite e lavabo. Acomoda 3 pessoas.", amen:["ar","cozinha","varanda","wifi","tv"], badge:"", foto:"", ativo:true, ordem:2},
+  {id:"loft",nome:"Loft com hidromassagem", preco:0,  cap:2, desc:"1 quarto e 1 banheiro com banheira de hidromassagem, cozinha e varanda com vista para o mar. Perfeito para casais em busca de descanso e romance.", amen:["banheira","mar","cozinha","varanda","wifi"], badge:"Mais desejado", foto:"", ativo:true, ordem:3},
+  {id:"c4",  nome:"Chalé para 4 pessoas",   preco:0,  cap:4, desc:"2 quartos com cama de casal e 2 varandas, banheiro reversível entre os quartos. Embaixo, cozinha americana, banheiro e sala com sofá-cama.", amen:["cama","ar","cozinha","varanda","wifi"], badge:"", foto:"", ativo:true, ordem:4},
+  {id:"c6",  nome:"Chalé para 6 pessoas",   preco:0, cap:6, desc:"2 quartos com cama de casal e 2 varandas, banheiro reversível entre os quartos. Embaixo, cozinha americana, banheiro e sala com sofá-cama. Ideal para famílias e grupos.", amen:["cama","sofa","cozinha","varanda","wifi"], badge:"", foto:"", ativo:true, ordem:5}
 ];
 let OFERTAS = [];
 
@@ -547,11 +557,14 @@ const JANEIRO = { ano:2027, linhas:[
   {id:"6",    nome:"Sêxtuplo",  sub:"6 pessoas", sem:1200, com:1500},
   {id:"loft", nome:"Loft",      sub:"Casal, com hidromassagem", sem:800, com:900}
 ]};
+/* ===================== PACOTE DE CARNAVAL (valor total, com café da manhã) =====================
+   Vale só para a estadia completa, de "ci" a "co". Outras datas dentro do período ficam "A confirmar". */
+const CARNAVAL = { ci:"2027-02-06", co:"2027-02-10", valores:{"2":5000,"3":6000,"4":7000,"5":8000,"6":9000,"loft":6000} };
 /* ===================== PREÇO DA BAIXA ESTAÇÃO =====================
-   false: o site não mostra nenhum preço fora da tabela de janeiro (a pousada ainda vai passar os valores).
+   false: o site não mostra nenhum preço fora das tabelas de janeiro e do Carnaval (a pousada ainda vai passar os valores).
    Quando os valores chegarem: atualizar os preços das acomodações no painel e trocar para true. */
 const MOSTRAR_BAIXA = false;
-/* datas sempre "sob consulta", mesmo com a baixa estação ligada (primeiro e último dia) */
+/* datas que nunca usam o preço da baixa estação (primeiro e último dia); o Carnaval tem pacote próprio */
 const SOB_CONSULTA = [ {de:"2027-02-06", ate:"2027-02-10"} ];
 /* verdadeiro quando as datas podem usar o preço de baixa estação */
 function temPrecoBaixa(a,ci,co){ ci=d10(ci);co=d10(co);
@@ -570,16 +583,19 @@ function bloqueio(ci,co){ ci=d10(ci);co=d10(co); if(!ci||!co||noites(ci,co)<1) r
 function soJaneiro(ci,co){ ci=d10(ci);co=d10(co); if(!ci||!co||noites(ci,co)<1) return false;
   return ci>=JANEIRO.ano+"-01-01" && co<=JANEIRO.ano+"-02-01"; }
 function linhaJaneiro(a,hosp){ const id=a.id==="loft"?"loft":(a.cap===6&&hosp<=5?"5":String(a.cap)); return JANEIRO.linhas.find(l=>l.id===id)||null; }
+/* valor total do pacote de Carnaval, ou 0 quando as datas não são exatamente as do pacote */
+function pacoteCarnaval(a,hosp,ci,co){ const l=linhaJaneiro(a,hosp);
+  return l && d10(ci)===CARNAVAL.ci && d10(co)===CARNAVAL.co ? CARNAVAL.valores[l.id]||0 : 0; }
 
 /* ===================== BANNERS DO TOPO =====================
    Giram depois da foto principal, na ordem abaixo. "ate" é o último dia em que o banner aparece
    e "de" é o primeiro (os dois são opcionais).
    Fotos em img/banners: NOME-desktop.webp (2000 × 1125) e NOME-mobile.webp (1000 × 1500).
-   acao: "dayuse", "evento" ou "carnaval" abrem o WhatsApp; {ci,co} abre a reserva com as datas. */
+   acao: "dayuse" ou "evento" abrem o WhatsApp; {ci,co} abre a reserva com as datas. */
 const BANNERS = [
   {foto:"carnaval", ate:"2027-02-06", data:"Carnaval: 6 a 10 de fevereiro",
    titulo:"O trio daqui é outro: <em>sol, mar e sossego</em>", sub:"Troque a correria pelo pé na areia, a 30 km de Natal.",
-   botao:"Reservar o Carnaval", acao:"carnaval"},
+   botao:"Reservar o Carnaval", acao:{ci:"2027-02-06",co:"2027-02-10"}},
   {foto:"dayuse", data:"Day use: das 10h às 17h",
    titulo:"Seu dia&nbsp;de <em>piscina e mar</em>", sub:"Venha passar o dia com piscina, área verde e vista para o mar.",
    botao:"Reservar o day use", acao:"dayuse"},
@@ -601,6 +617,10 @@ function aplicarImagens(list){ (list||[]).forEach(it=>{ if(!it||!it.chave||!it.u
 function amenHTML(keys){ return (keys||[]).map(k=>{const m=AMEN[k]; return m?`<span><svg><use href="#${m.i}"/></svg>${m.l}</span>`:"";}).join(""); }
 
 /* ===================== RENDER ACOMODAÇÕES ===================== */
+function renderCarnaval(){
+  if(new Date()>=new Date(CARNAVAL.co+"T00:00:00")){ document.getElementById("carnaval").style.display="none"; return; }
+  document.getElementById("carLinhas").innerHTML=JANEIRO.linhas.map(l=>`<tr><th scope="row">${l.nome}<small>${l.sub}</small></th><td>${brl(CARNAVAL.valores[l.id])}</td></tr>`).join("");
+}
 function renderJaneiro(){
   if(new Date()>=new Date(JANEIRO.ano,1,1)){ document.getElementById("janeiro").style.display="none"; return; }
   document.getElementById("janLinhas").innerHTML=JANEIRO.linhas.map(l=>`<tr><th scope="row">${l.nome}<small>${l.sub}</small></th><td>${brl(l.sem)}</td><td>${brl(l.com)}</td></tr>`).join("");
@@ -708,16 +728,17 @@ function recalc(){
     $("coRowOferta").style.display="none"; $("coOfertaNote").style.display="none";
   }
   const jan=(!of && soJaneiro(ci,co))?linhaJaneiro(a,Number(ad)+Number(cr)):null;
+  const pac=of?0:pacoteCarnaval(a,Number(ad)+Number(cr),ci,co);
   $("coCafeBox").style.display=jan?"":"none";
   if(jan) diaria=jan[$("coCafe").value];
   else if(!diaria && temPrecoBaixa(a,ci,co)) diaria=a.preco;
     const bl=bloqueio(ci,co);
   $("coBloq").textContent=bl?bl.msg+" Escolha outras datas.":""; $("coBloq").classList.toggle("show",!!bl);
   $("coConfirm").disabled=!!bl; $("coConfirm").style.opacity=bl?".5":"";
-  const pendente=n>0 && !diaria;
-  $("coEstNote").textContent=!n?"Escolha as datas para continuar.":(pendente||bl)?"":jan?"Estimativa com os valores de janeiro (diária × noites). O valor final é confirmado no WhatsApp.":"Estimativa (diária × noites). O valor final é confirmado no WhatsApp.";
-  $("coLdiaria").textContent=bl?"Sem vaga":!n?"—":pendente?"A confirmar":brl(diaria);
-  $("coTotal").textContent=(!n||bl)?"—":pendente?"A confirmar":brl(diaria*n);
+  const pendente=n>0 && !diaria && !pac;
+  $("coEstNote").textContent=!n?"Escolha as datas para continuar.":(pendente||bl)?"":pac?"Pacote de Carnaval, de 6 a 10 de fevereiro, com café da manhã. O valor final é confirmado no WhatsApp.":jan?"Estimativa com os valores de janeiro (diária × noites). O valor final é confirmado no WhatsApp.":"Estimativa (diária × noites). O valor final é confirmado no WhatsApp.";
+  $("coLdiaria").textContent=bl?"Sem vaga":!n?"—":pendente?"A confirmar":pac?"Pacote":brl(diaria);
+  $("coTotal").textContent=(!n||bl)?"—":pendente?"A confirmar":brl(pac||diaria*n);
   $("coAlta").classList.toggle("show", pendente && !bl);
   $("coCo").min = d10(ci) || hoje;
 }
@@ -743,7 +764,6 @@ $("btnBusca").addEventListener("click", e=>{e.preventDefault();abrirCheckout(nul
 function abrirWhats(msg){ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank"); }
 function abrirWpp(t){ let m="Olá, Colmeia Chalés! ";
   if(t==="dayuse") m+="Gostaria de um orçamento para *Day Use* (das 10h às 17h).";
-  else if(t==="carnaval") m+="Gostaria de reservar o *Carnaval, de 6 a 10 de fevereiro de 2027*. Poderiam me passar valores e disponibilidade?";
   else if(t==="evento") m+="Gostaria de um orçamento para *casamento / confraternização de empresa*. Poderiam me passar mais informações?";
   else m+="Gostaria de fazer uma reserva. Poderiam me ajudar?";
   abrirWhats(m);
@@ -762,12 +782,14 @@ $("coConfirm").addEventListener("click", ()=>{
   let diaria=precoOferta||(temPrecoBaixa(a,ci,co)?a.preco:0);
   const jan=(!of && soJaneiro(ci,co))?linhaJaneiro(a,Number(ad)+Number(cr)):null;
   if(jan) diaria=jan[$("coCafe").value];
+  const pac=of?0:pacoteCarnaval(a,Number(ad)+Number(cr),ci,co);
   let m="Olá, Colmeia Chalés! Quero *finalizar uma reserva*:\n\n";
   m+=`🏡 *${a.nome}*\n📅 Check-in: ${fmtData(ci)}\n📅 Check-out: ${fmtData(co)}\n🌙 Noites: ${n}\n`;
   m+=`👥 Hóspedes: ${ad} adulto${ad>1?"s":""}${cr!=="0"?` e ${cr} criança${cr>1?"s":""}`:""}\n`;
   if(of) m+=`🏷️ Oferta: *${of.titulo||"especial"}*${of.descricao?` (${of.descricao})`:""}\n`;
   if(precoOferta) m+=`💰 Estimativa (com oferta): ${brl(diaria*n)} (${brl(diaria)} × ${n})\n`;
   else if(jan) m+=`☕ ${$("coCafe").value==="com"?"Com":"Sem"} café da manhã\n💰 Estimativa (janeiro): ${brl(diaria*n)} (${brl(diaria)} × ${n})\n`;
+  else if(pac) m+=`☕ Com café da manhã\n💰 Pacote de Carnaval (6 a 10/02): ${brl(pac)}\n`;
   else if(!diaria) m+=`💰 Aguardo os valores para este período.\n`;
   else m+=`💰 Estimativa (baixa estação): ${brl(diaria*n)} (${brl(diaria)} × ${n})\n`;
   m+=`\n👤 Nome: ${nome}\n`;
@@ -872,7 +894,7 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape") lb.classList.remo
 })();
 
 /* ===================== INIT ===================== */
-renderJaneiro(); renderAcom(); renderOfertas(); recalc(); carregar();
+renderJaneiro(); renderCarnaval(); renderAcom(); renderOfertas(); recalc(); carregar();
 </script>
 </body>
 </html>
