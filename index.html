@@ -332,7 +332,7 @@ body.co-open .wpp-float{display:none}
       <div class="field"><label for="adultos">Adultos</label><select id="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
       <div class="field"><label for="criancas">Crianças</label><select id="criancas"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
       <div class="field wpp-field"><label>&nbsp;</label><button class="btn btn-mel" id="btnBusca">Reservar</button></div>
-      <p class="booking-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mel-escuro)" stroke-width="2" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>Baixa estação:</b> preços deste site válidos fora de alta temporada. Para <b>janeiro</b>, <a href="#janeiro" style="text-decoration:underline;font-weight:700">veja a tabela</a>. Para <b>novembro e dezembro</b>, os valores são confirmados pelo WhatsApp.</span></p>
+      <p class="booking-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mel-escuro)" stroke-width="2" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Para <b>janeiro</b>, <a href="#janeiro" style="text-decoration:underline;font-weight:700">veja a tabela de valores</a>. Para o <b>Carnaval e as demais datas</b>, os valores são informados pelo WhatsApp.</span></p>
     </div>
   </div>
 </section>
@@ -444,7 +444,7 @@ body.co-open .wpp-float{display:none}
       <div class="foot-col"><h4>Navegação</h4><a href="#sobre">Sobre nós</a><a href="#acomodacoes">Acomodações</a><a href="#experiencias">Experiências</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a></div>
       <div class="foot-col"><h4>Contato</h4><a href="mailto:rose@colmeiachales.com.br">rose@colmeiachales.com.br</a><a href="https://instagram.com/colmeiachales" target="_blank" rel="noopener">@colmeiachales</a><p>Praia de Camurupim, 1680 — Orla<br>Nísia Floresta — RN, 59164-000</p><a href="#" data-checkout style="color:#25D366;font-weight:700">Reservar pelo WhatsApp →</a></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="ano"></span> Colmeia Chalés. Todos os direitos reservados.</span><span>Preços dos chalés válidos para baixa estação · Janeiro conforme tabela · Novembro e dezembro sob consulta</span></div>
+    <div class="foot-bottom"><span>© <span id="ano"></span> Colmeia Chalés. Todos os direitos reservados.</span><span>Janeiro conforme tabela · Carnaval e demais datas sob consulta</span></div>
   </div>
 </footer>
 </div><!-- /.site -->
@@ -492,11 +492,11 @@ body.co-open .wpp-float{display:none}
             <div class="co-line"><span>Diária</span><b id="coLdiaria">—</b></div>
             <div class="co-line oferta" id="coRowOferta" style="display:none"><span>Oferta</span><b id="coOferta">—</b></div>
           </div>
-          <div class="co-total"><span class="lbl">Estimativa</span><span class="v" id="coTotal">R$ —</span></div>
-          <p class="co-est-note" id="coEstNote">Estimativa para baixa estação (diária × noites). O valor final é confirmado no WhatsApp.</p>
+          <div class="co-total"><span class="lbl">Estimativa</span><span class="v" id="coTotal">—</span></div>
+          <p class="co-est-note" id="coEstNote">Escolha as datas para continuar.</p>
           <div class="co-oferta-note" id="coOfertaNote"></div>
           <div class="co-alta" id="coBloq" role="alert"></div>
-          <div class="co-alta" id="coAlta">⚠️ O período escolhido inclui <b>alta temporada (nov/dez/jan)</b>. Os valores serão informados pelo WhatsApp.</div>
+          <div class="co-alta" id="coAlta">Os valores para <b>este período</b> são informados pelo WhatsApp. Envie o seu pedido e a pousada responde com o valor.</div>
           <button class="btn btn-wpp co-confirm" id="coConfirm"><svg class="wpp-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5H7.5a1 1 0 0 0-.8.4A3.2 3.2 0 0 0 5.6 10c0 1.9 1.4 3.7 1.6 4s2.7 4.1 6.5 5.6c3.2 1.2 3.8 1 4.5.9s2.2-.9 2.5-1.7.3-1.6.2-1.7z"/></svg>Confirmar reserva pelo WhatsApp</button>
         </div>
       </aside>
@@ -547,6 +547,19 @@ const JANEIRO = { ano:2027, linhas:[
   {id:"6",    nome:"Sêxtuplo",  sub:"6 pessoas", sem:1200, com:1500},
   {id:"loft", nome:"Loft",      sub:"Casal, com hidromassagem", sem:800, com:900}
 ]};
+/* ===================== PREÇO DA BAIXA ESTAÇÃO =====================
+   false: o site não mostra nenhum preço fora da tabela de janeiro (a pousada ainda vai passar os valores).
+   Quando os valores chegarem: atualizar os preços das acomodações no painel e trocar para true. */
+const MOSTRAR_BAIXA = false;
+/* datas sempre "sob consulta", mesmo com a baixa estação ligada (primeiro e último dia) */
+const SOB_CONSULTA = [ {de:"2027-02-06", ate:"2027-02-10"} ];
+/* verdadeiro quando as datas podem usar o preço de baixa estação */
+function temPrecoBaixa(a,ci,co){ ci=d10(ci);co=d10(co);
+  return MOSTRAR_BAIXA && a.preco>0 && noites(ci,co)>0 && !temAlta(ci,co) && !SOB_CONSULTA.some(p=>ci<p.ate && co>p.de); }
+/* diária da oferta, ou 0 quando não há valor confirmado para calcular */
+function diariaOferta(of,a,ci,co){ if(!of||!of.valor) return 0;
+  if(of.tipo==="preco_especial") return of.valor;
+  return of.tipo==="percentual"&&temPrecoBaixa(a,ci,co)?Math.round(a.preco*(1-of.valor/100)):0; }
 /* noites sem vaga, incluindo a primeira e a última data de cada linha */
 const BLOQUEIOS = [
   {de:"2027-01-01", ate:"2027-01-09", msg:"Em janeiro, temos vagas a partir do dia 10."},
@@ -605,7 +618,7 @@ function renderAcom(){
              <h3>${a.nome}</h3>
              <span class="cap"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg> Até ${a.cap} hóspedes</span>
            </div>
-           <div class="price"><span class="from">A partir de</span><span class="val">${brl(a.preco)}</span><span class="per">/ diária</span></div>
+           ${MOSTRAR_BAIXA&&a.preco>0?`<div class="price"><span class="from">A partir de</span><span class="val">${brl(a.preco)}</span><span class="per">/ diária</span></div>`:""}
          </div>
          <p class="desc">${a.desc||""}</p>
          <div class="amen">${amenHTML(a.amen)}</div>
@@ -618,7 +631,7 @@ function renderAcom(){
 }
 function buildSelect(){
   const s=document.getElementById("coAcom"); const cur=s.value; s.innerHTML="";
-  ativos().forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=`${a.nome} — ${brl(a.preco)}/diária`;s.appendChild(o);});
+  ativos().forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=MOSTRAR_BAIXA&&a.preco>0?`${a.nome} — ${brl(a.preco)}/diária`:a.nome;s.appendChild(o);});
   if(cur && ativos().some(a=>a.id===cur)) s.value=cur;
 }
 
@@ -684,13 +697,10 @@ function recalc(){
   $("coLnoites").textContent=n?`${n} noite${n>1?"s":""}`:"—";
   $("coLhosp").textContent=`${ad} adulto${ad>1?"s":""}`+(cr!=="0"?` · ${cr} criança${cr>1?"s":""}`:"");
 
-  let diaria=a.preco, total=a.preco*n;
+  let diaria=0;
   const of=ofertaPara(a.id,ci,co);
-  const precoOferta = of && (of.tipo==="percentual"||of.tipo==="preco_especial");
   if(of){
-    if(of.tipo==="percentual" && of.valor) diaria=Math.round(a.preco*(1-of.valor/100));
-    else if(of.tipo==="preco_especial" && of.valor) diaria=of.valor;
-    total=diaria*n;
+    diaria=diariaOferta(of,a,ci,co);
     $("coRowOferta").style.display=""; $("coOferta").textContent=of.titulo||"Aplicada";
     const note=$("coOfertaNote"); note.style.display="block";
     note.innerHTML=`✨ <b>${of.titulo||"Oferta"}</b>`+(of.descricao?` — ${of.descricao}`:"");
@@ -699,14 +709,15 @@ function recalc(){
   }
   const jan=(!of && soJaneiro(ci,co))?linhaJaneiro(a,Number(ad)+Number(cr)):null;
   $("coCafeBox").style.display=jan?"":"none";
-  if(jan){ diaria=jan[$("coCafe").value]; total=diaria*n; }
-  $("coEstNote").textContent=jan?"Estimativa com os valores de janeiro (diária × noites). O valor final é confirmado no WhatsApp.":"Estimativa para baixa estação (diária × noites). O valor final é confirmado no WhatsApp.";
-  const bl=bloqueio(ci,co);
+  if(jan) diaria=jan[$("coCafe").value];
+  else if(!diaria && temPrecoBaixa(a,ci,co)) diaria=a.preco;
+    const bl=bloqueio(ci,co);
   $("coBloq").textContent=bl?bl.msg+" Escolha outras datas.":""; $("coBloq").classList.toggle("show",!!bl);
   $("coConfirm").disabled=!!bl; $("coConfirm").style.opacity=bl?".5":"";
-  const pendente=!precoOferta && !jan && temAlta(ci,co);
-  $("coLdiaria").textContent=bl?"Sem vaga":pendente?"A confirmar":brl(diaria);
-  $("coTotal").textContent = (n&&!pendente&&!bl)?brl(total):"R$ —";
+  const pendente=n>0 && !diaria;
+  $("coEstNote").textContent=!n?"Escolha as datas para continuar.":(pendente||bl)?"":jan?"Estimativa com os valores de janeiro (diária × noites). O valor final é confirmado no WhatsApp.":"Estimativa (diária × noites). O valor final é confirmado no WhatsApp.";
+  $("coLdiaria").textContent=bl?"Sem vaga":!n?"—":pendente?"A confirmar":brl(diaria);
+  $("coTotal").textContent=(!n||bl)?"—":pendente?"A confirmar":brl(diaria*n);
   $("coAlta").classList.toggle("show", pendente && !bl);
   $("coCo").min = d10(ci) || hoje;
 }
@@ -747,9 +758,8 @@ $("coConfirm").addEventListener("click", ()=>{
   if(!ci||!co||n<1){ alert("Selecione as datas de check-in e check-out."); $("coCi").focus(); return; }
   const bl=bloqueio(ci,co); if(bl){ alert(bl.msg+" Escolha outras datas."); $("coCi").focus(); return; }
   const of=ofertaPara(a.id,ci,co);
-  const precoOferta = of && (of.tipo==="percentual"||of.tipo==="preco_especial");
-  let diaria=a.preco; if(precoOferta){ diaria = of.tipo==="percentual"?Math.round(a.preco*(1-of.valor/100)):of.valor; }
-  const alta=temAlta(ci,co);
+  const precoOferta=diariaOferta(of,a,ci,co);
+  let diaria=precoOferta||(temPrecoBaixa(a,ci,co)?a.preco:0);
   const jan=(!of && soJaneiro(ci,co))?linhaJaneiro(a,Number(ad)+Number(cr)):null;
   if(jan) diaria=jan[$("coCafe").value];
   let m="Olá, Colmeia Chalés! Quero *finalizar uma reserva*:\n\n";
@@ -758,7 +768,7 @@ $("coConfirm").addEventListener("click", ()=>{
   if(of) m+=`🏷️ Oferta: *${of.titulo||"especial"}*${of.descricao?` (${of.descricao})`:""}\n`;
   if(precoOferta) m+=`💰 Estimativa (com oferta): ${brl(diaria*n)} (${brl(diaria)} × ${n})\n`;
   else if(jan) m+=`☕ ${$("coCafe").value==="com"?"Com":"Sem"} café da manhã\n💰 Estimativa (janeiro): ${brl(diaria*n)} (${brl(diaria)} × ${n})\n`;
-  else if(alta) m+=`💰 Período de alta temporada — aguardo os valores.\n`;
+  else if(!diaria) m+=`💰 Aguardo os valores para este período.\n`;
   else m+=`💰 Estimativa (baixa estação): ${brl(diaria*n)} (${brl(diaria)} × ${n})\n`;
   m+=`\n👤 Nome: ${nome}\n`;
   if(tel) m+=`📱 Contato: ${tel}\n`;
